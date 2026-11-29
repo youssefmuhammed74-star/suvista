@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SU VISTA — Admin</title>
+<style>
+:root{--bg:#F7F5F0;--ink:#171717;--choc:#4A3226;--beige:#C8BBA8;--line:#E9E7E2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.5;padding:20px}
+h1{letter-spacing:.2em;font-weight:400} h2{font-weight:400;margin:20px 0 10px}
+button{cursor:pointer;background:var(--ink);color:#fff;border:0;padding:10px 16px;border-radius:999px;font-size:14px;margin:4px 2px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+button.danger{background:#a00}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--beige);border-radius:8px;background:#fff;font-size:14px;margin:3px 0}
+label{font-size:13px;color:#555}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.notice{background:#fff3cd;border:1px solid #e6c87a;padding:14px;border-radius:8px;margin:14px 0}
+.warn{background:#ffe9e9;border:1px solid #d99;padding:14px;border-radius:8px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+img.thumb{width:60px;height:80px;object-fit:cover;border-radius:6px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>SU VISTA — Admin</h1>
+<p><a href="index.html">← Back to store / العودة للمتجر</a></p>
+
+<div id="setup" class="card hidden">
+  <h2>Set your admin access code / ضع كود الدخول الخاص بك</h2>
+  <p>First visit only. Choose a secret code and keep it safe — do not share it. There is no default code.<br>أول مرة فقط. اختر كوداً سرياً واحتفظ به — لا تشاركه مع أحد. لا يوجد كود افتراضي.</p>
+  <input id="newCode" type="password" placeholder="New access code / كود جديد">
+  <input id="newCode2" type="password" placeholder="Confirm code / تأكيد الكود">
+  <button type="button" id="setCodeBtn">Save code / حفظ الكود</button>
+  <p id="setupErr" style="color:#a00"></p>
+</div>
+
+<div id="login" class="card hidden">
+  <h2>Admin login / تسجيل دخول الأدمن</h2>
+  <input id="loginCode" type="password" placeholder="Access code / كود الدخول">
+  <button type="button" id="loginBtn">Log in / دخول</button>
+  <p id="loginErr" style="color:#a00"></p>
+</div>
+
+<div id="panel" class="hidden">
+  <div class="warn"><strong>⚠ Editing here alone does NOT publish — to publish, upload this products.json to the GitHub repo youssefmuhammed74-star/suvista (or send it to Muse), Vercel then redeploys suvista.vercel.app automatically.</strong><br>
+  <strong>⚠ التعديل هنا وحده لا ينشر الموقع — للنشر، ارفع ملف products.json إلى مستودع GitHub youssefmuhammed74-star/suvista (أو أرسله إلى Muse)، وسيعيد Vercel نشر suvista.vercel.app تلقائياً.</strong></div>
+
+  <button type="button" id="saveBtn">⬇ Save / Download updated products.json</button>
+  <button type="button" class="ghost" id="addBtn">+ Add new product / إضافة منتج</button>
+  <button type="button" class="ghost" id="logoutBtn">Log out / خروج</button>
+  <p id="saveMsg" style="margin-top:8px"></p>
+
+  <h2>Products / المنتجات (<span id="count">0</span>)</h2>
+  <div id="list"></div>
+
+  <h2>Orders on this device / الطلبات على هذا الجهاز</h2>
+  <p style="font-size:13px;color:#555">Orders are saved in this browser's localStorage only (from the store checkout). They are not shared across devices.<br>الطلبات محفوظة في هذا المتصفح فقط.</p>
+  <div id="orders"></div>
+</div>
+
+<script>
+let products=[];
+const CODE_KEY='sv_admin_code';
+const $=s=>document.querySelector(s);
+function show(id){['setup','login','panel'].forEach(x=>$('#'+x).classList.add('hidden'));$('#'+id).classList.remove('hidden');}
+if(!localStorage.getItem(CODE_KEY)) show('setup'); else show('login');
+
+$('#setCodeBtn').onclick=()=>{
+  const a=$('#newCode').value.trim(),b=$('#newCode2').value.trim();
+  if(a.length<4){$('#setupErr').textContent='Code must be at least 4 characters.';return;}
+  if(a!==b){$('#setupErr').textContent='Codes do not match.';return;}
+  localStorage.setItem(CODE_KEY,a); load();
+};
+$('#loginBtn').onclick=()=>{
+  if($('#loginCode').value===localStorage.getItem(CODE_KEY)) load();
+  else $('#loginErr').textContent='Wrong code. / الكود غير صحيح.';
+};
+$('#logoutBtn').onclick=()=>{show('login');$('#loginCode').value='';};
+
+async function load(){
+  const r=await fetch('products.json'); products=await r.json();
+  show('panel'); renderList(); renderOrders();
+}
+function esc(s){return String(s??'').replace(/"/g,'&quot;');}
+function renderList(){
+  $('#count').textContent=products.length;
+  $('#list').innerHTML=products.map((p,i)=>`
+  <div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap">
+    <img class="thumb" src="${esc(p.image)}" alt="" onerror="this.style.display='none'">
+    <div style="flex:1;min-width:220px">
+      <strong>${esc(p.nameEn)}</strong> <span style="color:#777">${esc(p.code)} • DEMO</span><br>
+      <small>${esc(p.nameAr)} • ${p.dept} • ${esc(p.category)} • ${p.price} EGP • stock ${p.stock}</small>
+      <div class="grid">
+        <div><label>Name (EN)</label><input data-i="${i}" data-f="nameEn" value="${esc(p.nameEn)}"></div>
+        <div><label>Name (AR)</label><input data-i="${i}" data-f="nameAr" value="${esc(p.nameAr)}"></div>
+        <div><label>Code</label><input data-i="${i}" data-f="code" value="${esc(p.code)}"></div>
+        <div><label>Department</label><select data-i="${i}" data-f="dept">${['women','men','kids'].map(d=>`<option ${p.dept===d?'selected':''}>${d}</option>`).join('')}</select></div>
+        <div><label>Category</label><input data-i="${i}" data-f="category" value="${esc(p.category)}"></div>
+        <div><label>Price (EGP)</label><input data-i="${i}" data-f="price" type="number" value="${p.price}"></div>
+        <div><label>Compare-at (EGP, blank = none)</label><input data-i="${i}" data-f="compareAt" type="number" value="${p.compareAt??''}"></div>
+        <div><label>Stock</label><input data-i="${i}" data-f="stock" type="number" value="${p.stock}"></div>
+        <div><label>Sizes (comma-separated)</label><input data-i="${i}" data-f="sizes" value="${esc(p.sizes.join(', '))}"></div>
+        <div><label>Colours (Name:#hex, comma-separated)</label><input data-i="${i}" data-f="colors" value="${esc(p.colors.map(c=>c.name+':'+c.hex).join(', '))}"></div>
+        <div><label>Image</label><select data-i="${i}" data-f="image">${['images/img0.webp','images/img1.webp','images/img2.webp','images/img3.webp'].map(x=>`<option ${p.image===x?'selected':''}>${x}</option>`).join('')}<option value="__custom__" ${!['images/img0.webp','images/img1.webp','images/img2.webp','images/img3.webp'].includes(p.image)?'selected':''}>Custom URL…</option></select>
+        <input data-i="${i}" data-f="imageUrl" placeholder="Paste image URL here / الصق رابط صورة" value="${['images/img0.webp','images/img1.webp','images/img2.webp','images/img3.webp'].includes(p.image)?'':esc(p.image)}"></div>
+        <div><label><input type="checkbox" data-i="${i}" data-f="isNew" ${p.isNew?'checked':''} style="width:auto"> New</label> <label><input type="checkbox" data-i="${i}" data-f="isBest" ${p.isBest?'checked':''} style="width:auto"> Best seller</label></div>
+        <div><label>Description (EN)</label><textarea data-i="${i}" data-f="descEn" rows="2">${esc(p.descEn)}</textarea></div>
+        <div><label>Description (AR)</label><textarea data-i="${i}" data-f="descAr" rows="2">${esc(p.descAr)}</textarea></div>
+      </div>
+      <button type="button" class="danger" onclick="delProduct(${i})">Delete / حذف</button>
+    </div></div></div>`).join('');
+  document.querySelectorAll('#list input, #list select, #list textarea').forEach(el=>{
+    el.addEventListener('change',()=>{const i=+el.dataset.i,f=el.dataset.f;
+      if(f==='price'||f==='stock') products[i][f]=+el.value||0;
+      else if(f==='compareAt') products[i][f]=el.value===''?null:+el.value;
+      else if(f==='sizes') products[i][f]=el.value.split(',').map(s=>s.trim()).filter(Boolean);
+      else if(f==='colors') products[i][f]=el.value.split(',').map(s=>{const[a,b]=s.split(':');return{name:(a||'').trim(),hex:(b||'#CCCCCC').trim()};}).filter(c=>c.name);
+      else if(f==='image'){ if(el.value!=='__custom__') products[i][f]=el.value; }
+      else if(f==='imageUrl'){ if(el.value.trim()) products[i].image=el.value.trim(); }
+      else if(f==='isNew'||f==='isBest') products[i][f]=el.checked;
+      else products[i][f]=el.value;
+    });
+  });
+}
+function delProduct(i){if(confirm('Delete "'+products[i].nameEn+'"? / حذف؟')){products.splice(i,1);renderList();}}
+$('#addBtn').onclick=()=>{
+  const id=Math.max(0,...products.map(p=>p.id))+1;
+  products.push({id,code:'SV-NEW-'+id,nameEn:'New Product — Demo',nameAr:'منتج جديد — تجريبي',dept:'women',category:'New',price:999,compareAt:null,stock:10,sizes:['S','M','L'],colors:[{name:'Cream',hex:'#EDE6D6'}],descEn:'Demo product — edit this text.',descAr:'منتج تجريبي — عدّل هذا النص.',image:'images/img0.webp',isNew:true,isBest:false,demo:true});
+  renderList(); window.scrollTo(0,document.body.scrollHeight);
+};
+$('#saveBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify(products,null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='products.json'; a.click();
+  $('#saveMsg').innerHTML='<strong>products.json downloaded.</strong> Now upload it to the GitHub repo <strong>youssefmuhammed74-star/suvista</strong> (replace the existing products.json) — or send it to Muse — and Vercel will redeploy suvista.vercel.app automatically.<br><strong>تم تنزيل products.json.</strong> ارفعه الآن إلى مستودع GitHub youssefmuhammed74-star/suvista (استبدل الملف الحالي) — أو أرسله إلى Muse — وسيعيد Vercel نشر suvista.vercel.app تلقائياً.';
+};
+function renderOrders(){
+  const orders=JSON.parse(localStorage.getItem('sv_orders')||'[]');
+  $('#orders').innerHTML=orders.length?orders.map(o=>`<div class="card"><strong>${o.num}</strong> — ${esc(o.name)} • ${esc(o.phone)} • ${esc(o.gov)}<br>Total: ${o.total} EGP • ${esc(o.status||'')} • ${new Date(o.date).toLocaleString()}<br><small>${o.items.map(it=>{const p=products.find(x=>x.id===it.id);return p?p.nameEn+' ('+it.size+'/'+it.color+') ×'+it.qty:'';}).join(', ')}</small></div>`).join(''):'<p>No orders on this device yet. / لا توجد طلبات بعد على هذا الجهاز.</p>';
+}
+</script>
+</body>
+</html>
