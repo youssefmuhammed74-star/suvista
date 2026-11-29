@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="SU VISTA — We create a look that everyone deserves. Men, Women & Kids fashion from Egypt. Accessible luxury, modern elegance." />
+    <link rel="icon" href="data:," />
+    <title>SU VISTA — We Create a Look That Everyone Deserves</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#F7F5F0; --surface:#FFFFFF; --surface2:#EFEAE1;
+        --ink:#171717; --muted:#6F6455; --faint:#9A8F7E;
+        --sand:#C8BBA8; --line:#E2DCD0; --choco:#3B2921; --choco-deep:#241811;
+        --olive:#68704F; --accent:#7C5A38; --on-dark:#F4EFE5; --on-dark-muted:#C9BBA6;
+        --radius:4px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#131110; --surface:#1C1916; --surface2:#221E1A;
+          --ink:#F2EEE5; --muted:#B7AB99; --faint:#8A7F6E;
+          --sand:#8C7D67; --line:#322C26; --accent:#C49A6C;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);
+        font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+        font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased}
+      [dir="ltr"] body{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+      img{display:block;max-width:100%}
+      a{color:inherit}
+      .display{font-family:"Marcellus",serif;font-weight:400;letter-spacing:.14em}
+      [dir="rtl"] .display{letter-spacing:.06em}
+      .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+      /* Header */
+      header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+      .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+      .brand{font-family:"Marcellus",serif;font-size:24px;letter-spacing:.34em;text-decoration:none;white-space:nowrap}
+      .brand small{display:block;font-family:inherit;font-size:9px;letter-spacing:.42em;color:var(--muted);margin-top:1px}
+      nav.main{display:flex;gap:4px}
+      nav.main a{text-decoration:none;font-size:14px;font-weight:400;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+      nav.main a:hover{color:var(--accent)}
+      .bar-actions{display:flex;align-items:center;gap:8px}
+      .langbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        font:inherit;font-size:13px;font-weight:500;min-height:40px;min-width:52px;padding:8px 14px;cursor:pointer;border-radius:999px}
+      .igbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;font-weight:500;
+        border:1px solid var(--ink);padding:9px 16px;min-height:40px;border-radius:999px}
+      .igbtn:hover{background:var(--ink);color:var(--bg)}
+      @media (max-width:760px){ nav.main{display:none} .brand{font-size:20px} .igbtn span.txt{display:none} .igbtn{padding:9px 12px} }
+
+      /* Hero */
+      .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:0;align-items:stretch;border-bottom:1px solid var(--line)}
+      .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:64px 0 56px}
+      [dir="rtl"] .hero-copy{padding-left:48px} [dir="ltr"] .hero-copy{padding-right:48px}
+      .hero-kicker{font-size:12.5px;letter-spacing:.3em;color:var(--accent);font-weight:500;text-transform:uppercase;margin:0 0 18px}
+      h1{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(52px,8.5vw,104px);line-height:1.04;margin:0;letter-spacing:.1em}
+      .tagline{font-family:"Marcellus",serif;font-size:clamp(19px,2.6vw,27px);line-height:1.5;color:var(--choco);margin:22px 0 6px;letter-spacing:.04em}
+      .ltr-iso{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:start}
+      @media (prefers-color-scheme: dark){ .tagline{color:var(--sand)} }
+      .hero-sub{font-size:16.5px;color:var(--muted);max-width:46ch;margin:10px 0 32px}
+      .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+      .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;
+        text-decoration:none;font-size:15px;font-weight:500;border-radius:999px;border:1px solid var(--ink);transition:background .2s,color .2s}
+      .btn.solid{background:var(--ink);color:var(--bg)}
+      .btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+      .btn.ghost{background:transparent;color:var(--ink)}
+      .btn.ghost:hover{background:var(--surface2)}
+      .hero-meta{display:flex;gap:26px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap}
+      .hero-meta div b{display:block;font-family:"Marcellus",serif;font-weight:400;font-size:19px;letter-spacing:.05em}
+      .hero-meta div span{font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+      .hero-img{position:relative;min-height:420px}
+      .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+      @media (max-width:860px){
+        .hero{grid-template-columns:1fr}
+        .hero-copy{padding:44px 0 36px} [dir="rtl"] .hero-copy,[dir="ltr"] .hero-copy{padding-left:0;padding-right:0}
+        .hero-img{min-height:480px;order:2}
+      }
+
+      /* Marquee */
+      .strip{border-bottom:1px solid var(--line);overflow:hidden;padding:13px 0;background:var(--surface)}
+      .strip-track{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite}
+      .strip span{font-family:"Marcellus",serif;letter-spacing:.34em;font-size:13px;padding:0 26px;white-space:nowrap;color:var(--muted)}
+      .strip i{color:var(--sand);font-style:normal}
+      @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      [dir="rtl"] .strip-track{animation-direction:reverse}
+      @media (prefers-reduced-motion: reduce){ .strip-track{animation:none} html{scroll-behavior:auto} }
+
+      section{padding:76px 0}
+      .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+      h2{font-family:"Marcellus",serif;font-weight:400;font-size:clamp(30px,4.4vw,44px);margin:0;line-height:1.2;letter-spacing:.05em}
+      .sec-head p{color:var(--muted);max-width:52ch;margin:8px 0 0;font-size:15.5px}
+      .sec-tag{font-size:12px;letter-spacing:.3em;color:var(--accent);font-weight:500;text-transform:uppercase;margin:0 0 10px}
+
+      /* Categories */
+      .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      .cat{position:relative;text-decoration:none;overflow:hidden;border-radius:var(--radius);background:var(--surface2)}
+      .cat img{width:100%;aspect-ratio:3/4.1;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+      .cat:hover img{transform:scale(1.045)}
+      .cat .lbl{position:absolute;inset-inline:0;bottom:0;padding:44px 22px 20px;color:#fff;
+        background:linear-gradient(to top,rgba(20,13,8,.72),rgba(20,13,8,0))}
+      .cat .lbl b{font-family:"Marcellus",serif;font-weight:400;font-size:27px;letter-spacing:.18em;display:block}
+      .cat .lbl span{font-size:13.5px;color:#E9DFCE}
+      .cat .lbl .go{display:inline-block;margin-top:8px;font-size:12.5px;letter-spacing:.14em;border-bottom:1px solid #E9DFCE;padding-bottom:2px}
+      @media (max-width:760px){ .cats{grid-template-columns:1fr} .cat img{aspect-ratio:4/3.4} }
+
+      /* The Look — dark editorial */
+      .look{background:var(--choco-deep);color:var(--on-dark)}
+      .look .sec-tag{color:var(--sand)}
+      .look-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+      .look-img{overflow:hidden;border-radius:var(--radius)}
+      .look-img img{width:100%;aspect-ratio:3/3.6;object-fit:cover;object-position:center 8%}
+      .look h2{color:var(--on-dark)}
+      .look p.lead{color:var(--on-dark-muted);font-size:16.5px;max-width:52ch}
+      .pieces{list-style:none;margin:28px 0 0;padding:0}
+      .pieces li{display:flex;justify-content:space-between;gap:16px;padding:15px 2px;border-top:1px solid rgba(200,187,168,.25);font-size:15.5px}
+      .pieces li:last-child{border-bottom:1px solid rgba(200,187,168,.25)}
+      .pieces li b{font-weight:500}
+      .pieces li span{color:var(--on-dark-muted);font-size:13.5px;text-align:end}
+      .look .btn{border-color:var(--on-dark);color:var(--on-dark);margin-top:30px}
+      .look .btn:hover{background:var(--on-dark);color:var(--choco-deep)}
+      @media (max-width:860px){ .look-grid{grid-template-columns:1fr;gap:30px} .look-img img{aspect-ratio:3/3.2} }
+
+      /* Lookbook */
+      .book{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+      .book figure{margin:0}
+      .book .ph{overflow:hidden;border-radius:var(--radius);background:var(--surface2)}
+      .book img{width:100%;aspect-ratio:3/3.8;object-fit:cover;transition:transform .8s cubic-bezier(.2,.6,.2,1)}
+      .book figure:hover img{transform:scale(1.04)}
+      .book figcaption{padding:12px 2px 0;font-size:14px}
+      .book figcaption b{font-weight:500;display:block;font-size:15px}
+      .book figcaption span{color:var(--muted);font-size:13px}
+      .book figure:nth-child(2) img{object-position:center 30%}
+      .book figure:nth-child(3) img{object-position:center 22%}
+      @media (max-width:900px){ .book{grid-template-columns:repeat(2,1fr)} }
+      @media (max-width:480px){ .book img{aspect-ratio:3/3.4} }
+
+      /* Story */
+      .story{background:var(--surface2);border-block:1px solid var(--line)}
+      .story blockquote{margin:0;font-family:"Marcellus",serif;font-size:clamp(26px,4.2vw,42px);line-height:1.45;letter-spacing:.02em;max-width:22em}
+      .story .who{margin-top:22px;color:var(--muted);font-size:14.5px;max-width:60ch}
+      .pillars{margin-top:52px;border-top:1px solid var(--line)}
+      .pillar{display:grid;grid-template-columns:70px 220px 1fr;gap:18px;padding:24px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+      .pillar .no{font-family:"Marcellus",serif;color:var(--accent);font-size:19px}
+      .pillar h3{margin:0;font-size:18px;font-weight:600;letter-spacing:.02em}
+      .pillar p{margin:0;color:var(--muted);font-size:15px;max-width:56ch}
+      @media (max-width:700px){ .pillar{grid-template-columns:44px 1fr} .pillar p{grid-column:2} }
+
+      /* Visit / CTA */
+      .visit{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+      .visit .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+      .visit .card h3{margin:0 0 6px;font-size:19px;font-weight:600}
+      .visit .card p{color:var(--muted);font-size:15px;margin:0 0 20px}
+      .visit ul{list-style:none;margin:22px 0 0;padding:0}
+      .visit li{display:flex;justify-content:space-between;gap:14px;padding:13px 2px;border-top:1px solid var(--line);font-size:15px}
+      .visit li span{color:var(--muted)}
+      @media (max-width:860px){ .visit{grid-template-columns:1fr;gap:28px} }
+
+      footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--surface)}
+      .foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+      .foot .brand{font-size:22px}
+      .foot p{color:var(--muted);font-size:14px;max-width:38ch;margin:10px 0 0}
+      .foot nav{display:flex;flex-direction:column;gap:2px}
+      .foot nav a{text-decoration:none;font-size:14.5px;padding:7px 0;min-height:36px;display:inline-flex;align-items:center}
+      .foot nav a:hover{color:var(--accent)}
+      .foot .fh{font-size:12px;letter-spacing:.26em;color:var(--faint);text-transform:uppercase;margin-bottom:8px;font-weight:500}
+      .fine{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top">SU VISTA<small data-ar="إيجيبت · فاشون للجميع" data-en="EGYPT · FASHION FOR EVERYONE">إيجيبت · فاشون للجميع</small></a>
+        <nav class="main" aria-label="Main">
+          <a href="#collections" data-ar="الكولكشن" data-en="Collections">الكولكشن</a>
+          <a href="#look" data-ar="اللوك" data-en="The Look">اللوك</a>
+          <a href="#lookbook" data-ar="لوك بوك" data-en="Lookbook">لوك بوك</a>
+          <a href="#story" data-ar="قصتنا" data-en="Our Story">قصتنا</a>
+          <a href="#visit" data-ar="تواصل" data-en="Contact">تواصل</a>
+        </nav>
+        <div class="bar-actions">
+          <a class="igbtn" href="https://www.instagram.com/suvista.eg" target="_blank" rel="noopener" aria-label="Instagram @suvista.eg">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            <span class="txt">@suvista.eg</span>
+          </a>
+          <button class="langbtn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-ar="كولكشن جديد · رجالي · حريمي · أطفال" data-en="New Collection · Men · Women · Kids">كولكشن جديد · رجالي · حريمي · أطفال</p>
+          <h1>SU VISTA</h1>
+          <p class="tagline"><span class="ltr-iso">“We create a look that everyone deserves.”</span></p>
+          <p class="hero-sub" data-ar="فخامة في متناول الكل، وأناقة عصرية من مصر. قطع مصممة بعناية — معاطف، تريكو، ولوكات كاملة — عشان كل واحد يلاقي الستايل اللي شبهه." data-en="Accessible luxury and modern elegance from Egypt. Carefully made pieces — coats, knitwear and complete looks — so everyone finds the style that feels like them.">فخامة في متناول الكل، وأناقة عصرية من مصر. قطع مصممة بعناية — معاطف، تريكو، ولوكات كاملة — عشان كل واحد يلاقي الستايل اللي شبهه.</p>
+          <div class="cta-row">
+            <a class="btn solid" href="#collections" data-ar="اكتشف الكولكشن" data-en="Discover the Collection">اكتشف الكولكشن</a>
+            <a class="btn ghost" href="https://www.instagram.com/suvista.eg" target="_blank" rel="noopener" data-ar="تابعنا على إنستجرام" data-en="Follow on Instagram">تابعنا على إنستجرام</a>
+          </div>
+          <div class="hero-meta">
+            <div><b>03</b><span data-ar="أقسام رئيسية" data-en="Main departments">أقسام رئيسية</span></div>
+            <div><b>EGP</b><span data-ar="الأسعار بالجنيه المصري" data-en="Prices in Egyptian Pounds">الأسعار بالجنيه المصري</span></div>
+            <div><b data-ar="مصر" data-en="Egypt">مصر</b><span data-ar="توصيل لكل المحافظات" data-en="Delivery across Egypt">توصيل لكل المحافظات</span></div>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img fetchpriority="high" src="images/img0.webp" alt="Woman wearing the SU VISTA signature look: a long chocolate-brown coat over a cream knit sweater and ivory trousers" />
+        </div>
+      </div>
+
+      <div class="strip" aria-hidden="true">
+        <div class="strip-track" id="stripTrack">
+          <span>MEN <i>·</i> WOMEN <i>·</i> KIDS <i>·</i> NEW ARRIVALS <i>·</i> COATS <i>·</i> KNITWEAR <i>·</i> EVERYDAY ELEGANCE <i>·</i></span>
+          <span>MEN <i>·</i> WOMEN <i>·</i> KIDS <i>·</i> NEW ARRIVALS <i>·</i> COATS <i>·</i> KNITWEAR <i>·</i> EVERYDAY ELEGANCE <i>·</i></span>
+        </div>
+      </div>
+
+      <!-- COLLECTIONS -->
+      <section id="collections">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <p class="sec-tag" data-ar="اتسوق حسب القسم" data-en="Shop by department">اتسوق حسب القسم</p>
+              <h2 data-ar="الكولكشن" data-en="The Collections">الكولكشن</h2>
+              <p data-ar="ثلاثة أقسام، ذوق واحد: ألوان هادية، خامات مريحة، وقصّات تعيش معاك من يوم ليوم." data-en="Three departments, one taste: calm colours, comfortable fabrics and cuts made for everyday life.">ثلاثة أقسام، ذوق واحد: ألوان هادية، خامات مريحة، وقصّات تعيش معاك من يوم ليوم.</p>
+            </div>
+          </div>
+          <div class="cats">
+            <a class="cat" href="https://www.instagram.com/suvista.eg" target="_blank" rel="noopener">
+              <img src="images/img1.webp" alt="SU VISTA women's look: ivory wrap dress with a warm beige knit cardigan" loading="lazy" />
+              <span class="lbl"><b>WOMEN</b><span data-ar="فساتين · تريكو · معاطف · لوكات أوفرسايز ومحتشمة" data-en="Dresses · Knitwear · Coats · Oversized & modest looks">فساتين · تريكو · معاطف · لوكات أوفرسايز ومحتشمة</span><span class="go" data-ar="شوف الكولكشن ←" data-en="View collection →">شوف الكولكشن ←</span></span>
+            </a>
+            <a class="cat" href="https://www.instagram.com/suvista.eg" target="_blank" rel="noopener">
+              <img src="images/img2.webp" alt="SU VISTA men's look: beige overshirt jacket over a cream t-shirt with chocolate-brown trousers" loading="lazy" />
+              <span class="lbl"><b>MEN</b><span data-ar="قمصان · جاكيتات · بنطلونات · أساسيات يومية" data-en="Shirts · Jackets · Trousers · Everyday essentials">قمصان · جاكيتات · بنطلونات · أساسيات يومية</span><span class="go" data-ar="شوف الكولكشن ←" data-en="View collection →">شوف الكولكشن ←</span></span>
+            </a>
+            <a class="cat" href="https://www.instagram.com/suvista.eg" target="_blank" rel="noopener">
+              <img src="images/img3.webp" alt="SU VISTA kids look: a boy and a girl in cream and beige knit sweaters with ivory trousers" loading="lazy" />
+              <span class="lbl"><b>KIDS</b><span data-ar="أولادي وبناتي · أطقم · تريكو دافئ ومريح" data-en="Boys & girls · Sets · Warm, comfortable knitwear">أولادي وبناتي · أطقم · تريكو دافئ ومريح</span><span class="go" data-ar="شوف الكولكشن ←" data-en="View collection →">شوف الكولكشن ←</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE LOOK -->
+      <section class="look" id="look">
+        <div class="wrap look-grid">
+          <div class="look-img">
+            <img src="images/img0.webp" alt="Close view of the signature SU VISTA outfit: chocolate-brown long coat, cream cable-knit sweater and ivory wide-leg trousers" loading="lazy" />
+          </div>
+          <div>
+            <p class="sec-tag" data-ar="لوك الموسم" data-en="Look of the season">لوك الموسم</p>
+            <h2 data-ar="المعطف البني… على طريقتنا" data-en="The Chocolate Coat, Our Way">المعطف البني… على طريقتنا</h2>
+            <p class="lead" data-ar="لوك واحد بيجمع هوية SU VISTA كلها: معطف طويل بلون الشوكولاتة فوق تريكو كريمي وبنطلون عاجي واسع. بسيط، دافئ، ويليق على أي يوم — من غير ما يصرخ، بيبان." data-en="One outfit that carries the whole SU VISTA identity: a long chocolate-brown coat over a cream knit and ivory wide-leg trousers. Simple, warm, and right for any day — it doesn't shout, it shows.">لوك واحد بيجمع هوية SU VISTA كلها: معطف طويل بلون الشوكولاتة فوق تريكو كريمي وبنطلون عاجي واسع. بسيط، دافئ، ويليق على أي يوم — من غير ما يصرخ، بيبان.</p>
+            <ul class="pieces">
+              <li><b data-ar="المعطف" data-en="The Coat">المعطف</b><span data-ar="طويل · بني شوكولاتة" data-en="Long · Chocolate brown">طويل · بني شوكولاتة</span></li>
+              <li><b data-ar="التريكو" data-en="The Knit">التريكو</b><span data-ar="بلوفر كريمي بضفائر" data-en="Cream cable-knit sweater">بلوفر كريمي بضفائر</span></li>
+              <li><b data-ar="البنطلون" data-en="The Trousers">البنطلون</b><span data-ar="واسع · عاجي" data-en="Wide-leg · Ivory">واسع · عاجي</span></li>
+              <li><b data-ar="اللمسة الأخيرة" data-en="The Finish">اللمسة الأخيرة</b><span data-ar="حذاء بيج هادئ" data-en="Soft beige heels">حذاء بيج هادئ</span></li>
+            </ul>
+            <a class="btn" href="https://www.instagram.com/suvista.eg" target="_blank" rel="noopener" data-ar="اطلب اللوك من إنستجرام" data-en="Shop the look on Instagram">اطلب اللوك من إنستجرام</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOOKBOOK -->
+      <section id="lookbook">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <p class="sec-tag" data-ar="من الكولكشن" data-en="From the collection">من الكولكشن</p>
+              <h2 data-ar="لوك بوك" data-en="Lookbook">لوك بوك</h2>
+              <p data-ar="لقطات من روح الكولكشن: تريكو، طبقات هادية، وألوان ترابية بتتلبس مع بعضها بسهولة." data-en="Frames from the spirit of the collection: knitwear, calm layers and earthy tones that wear together easily.">لقطات من روح الكولكشن: تريكو، طبقات هادية، وألوان ترابية بتتلبس مع بعضها بسهولة.</p>
+            </div>
+          </div>
+          <div class="book">
+            <figure>
+              <div class="ph"><img src="images/img1.webp" alt="Ivory wrap dress layered with a beige knit cardigan" loading="lazy" /></div>
+              <figcaption><b data-ar="فستان عاجي + كارديجان بيج" data-en="Ivory Dress + Beige Cardigan">فستان عاجي + كارديجان بيج</b><span data-ar="حريمي · طبقات ناعمة" data-en="Women · Soft layers">حريمي · طبقات ناعمة</span></figcaption>
+            </figure>
+            <figure>
+              <div class="ph"><img src="images/img0.webp" alt="Chocolate-brown coat over cream knitwear and ivory trousers" loading="lazy" /></div>
+              <figcaption><b data-ar="المعطف الشوكولاتة" data-en="The Chocolate Coat">المعطف الشوكولاتة</b><span data-ar="حريمي · قطعة الموسم" data-en="Women · Piece of the season">حريمي · قطعة الموسم</span></figcaption>
+            </figure>
+            <figure>
+              <div class="ph"><img src="images/img2.webp" alt="Beige overshirt jacket with cream t-shirt and brown trousers" loading="lazy" /></div>
+              <figcaption><b data-ar="أوفرشيرت بيج" data-en="Beige Overshirt">أوفرشيرت بيج</b><span data-ar="رجالي · أساسيات يومية" data-en="Men · Everyday essentials">رجالي · أساسيات يومية</span></figcaption>
+            </figure>
+            <figure>
+              <div class="ph"><img src="images/img3.webp" alt="Kids cream and beige knit sweaters with ivory trousers" loading="lazy" /></div>
+              <figcaption><b data-ar="تريكو أطفال" data-en="Kids Knitwear">تريكو أطفال</b><span data-ar="أطفال · دافئ ومريح" data-en="Kids · Warm & comfortable">أطفال · دافئ ومريح</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORY -->
+      <section class="story" id="story">
+        <div class="wrap">
+          <p class="sec-tag" data-ar="فلسفة SU VISTA" data-en="The SU VISTA philosophy">فلسفة SU VISTA</p>
+          <blockquote data-ar="«الأناقة مش إنك تلبس غالي… الأناقة إنك تلاقي اللوك اللي يعبّر عنك.»" data-en="“Style is not about wearing expensive clothes. It's about finding the look that represents you.”">«الأناقة مش إنك تلبس غالي… الأناقة إنك تلاقي اللوك اللي يعبّر عنك.»</blockquote>
+          <p class="who" data-ar="SU VISTA براند مصري للملابس للرجالة والستات والأطفال. بنصمم قطع عصرية بجودة تليق بيك وسعر في المتناول، عشان اللوك الحلو حق للجميع — زي ما بيقول شعارنا: We create a look that everyone deserves." data-en="SU VISTA is an Egyptian clothing brand for men, women and kids. We design modern pieces with quality that suits you at an accessible price, because a beautiful look is everyone's right — as our tagline says: We create a look that everyone deserves.">SU VISTA براند مصري للملابس للرجالة والستات والأطفال. بنصمم قطع عصرية بجودة تليق بيك وسعر في المتناول، عشان اللوك الحلو حق للجميع — زي ما بيقول شعارنا: <span class="ltr-iso">We create a look that everyone deserves.</span></p>
+
+          <div class="pillars">
+            <div class="pillar">
+              <span class="no">01</span>
+              <h3 data-ar="فخامة في المتناول" data-en="Accessible Luxury">فخامة في المتناول</h3>
+              <p data-ar="خامات وقصّات بروح البراندات العالمية، بأسعار مدروسة للسوق المصري وبالجنيه." data-en="Fabrics and cuts with an international spirit, at prices considered for the Egyptian market, in EGP.">خامات وقصّات بروح البراندات العالمية، بأسعار مدروسة للسوق المصري وبالجنيه.</p>
+            </div>
+            <div class="pillar">
+              <span class="no">02</span>
+              <h3 data-ar="أناقة عصرية هادية" data-en="Modern, Quiet Elegance">أناقة عصرية هادية</h3>
+              <p data-ar="كريمي وبيج وعاجي وبني شوكولاتة ولمسات زيتوني — باليت دافية بتفضل شيك في كل موسم." data-en="Cream, beige, ivory and chocolate brown with touches of olive — a warm palette that stays elegant every season.">كريمي وبيج وعاجي وبني شوكولاتة ولمسات زيتوني — باليت دافية بتفضل شيك في كل موسم.</p>
+            </div>
+            <div class="pillar">
+              <span class="no">03</span>
+              <h3 data-ar="للجميع" data-en="For Everyone">للجميع</h3>
+              <p data-ar="رجالي وحريمي وأطفال تحت سقف واحد، بمقاسات وستايلات تناسب كل ذوق — كاجوال، فورمال، أوفرسايز ومحتشم." data-en="Men, women and kids under one roof, with sizes and styles for every taste — casual, formal, oversized and modest.">رجالي وحريمي وأطفال تحت سقف واحد، بمقاسات وستايلات تناسب كل ذوق — كاجوال، فورمال، أوفرسايز ومحتشم.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIT -->
+      <section id="visit">
+        <div class="wrap visit">
+          <div>
+            <p class="sec-tag" data-ar="ابدأ من هنا" data-en="Start here">ابدأ من هنا</p>
+            <h2 data-ar="اكتشف ستايلك" data-en="Discover Your Style">اكتشف ستايلك</h2>
+            <p style="color:var(--muted);max-width:50ch" data-ar="أحدث القطع واللوكات بتنزل أول بأول على إنستجرام. تابعنا، اختار اللوك اللي شبهك، واطلبه برسالة — والدفع عند الاستلام داخل مصر." data-en="The newest pieces and looks land first on Instagram. Follow us, pick the look that feels like you, and order by message — with cash on delivery inside Egypt.">أحدث القطع واللوكات بتنزل أول بأول على إنستجرام. تابعنا، اختار اللوك اللي شبهك، واطلبه برسالة — والدفع عند الاستلام داخل مصر.</p>
+            <ul>
+              <li><b data-ar="إنستجرام" data-en="Instagram">إنستجرام</b><span>@suvista.eg</span></li>
+              <li><b data-ar="السوق" data-en="Market">السوق</b><span data-ar="مصر · كل المحافظات" data-en="Egypt · All governorates">مصر · كل المحافظات</span></li>
+              <li><b data-ar="الدفع" data-en="Payment">الدفع</b><span data-ar="عند الاستلام" data-en="Cash on delivery">عند الاستلام</span></li>
+              <li><b data-ar="العملة" data-en="Currency">العملة</b><span data-ar="جنيه مصري (EGP)" data-en="Egyptian Pound (EGP)">جنيه مصري (EGP)</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 data-ar="جاهز تشوف الكولكشن كاملة؟" data-en="Ready to see the full collection?">جاهز تشوف الكولكشن كاملة؟</h3>
+            <p data-ar="كل اللوكات والقطع الجديدة على صفحتنا — صور، مقاسات، وطريقة الطلب في الرسائل." data-en="All the looks and new pieces are on our page — photos, sizes and how to order, in the messages.">كل اللوكات والقطع الجديدة على صفحتنا — صور، مقاسات، وطريقة الطلب في الرسائل.</p>
+            <a class="btn solid" style="width:100%" href="https://www.instagram.com/suvista.eg" target="_blank" rel="noopener" data-ar="افتح @suvista.eg على إنستجرام" data-en="Open @suvista.eg on Instagram">افتح @suvista.eg على إنستجرام</a>
+            <a class="btn ghost" style="width:100%;margin-top:10px" href="#lookbook" data-ar="ارجع للوك بوك" data-en="Back to the lookbook">ارجع للوك بوك</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="brand" href="#top">SU VISTA</a>
+            <p data-ar="«بنعمل لوك… كل الناس تستحقه.» براند ملابس مصري — رجالي، حريمي، أطفال." data-en="“We create a look that everyone deserves.” An Egyptian clothing brand — men, women, kids.">«بنعمل لوك… كل الناس تستحقه.» براند ملابس مصري — رجالي، حريمي، أطفال.</p>
+          </div>
+          <nav aria-label="Collections">
+            <span class="fh" data-ar="الكولكشن" data-en="Collections">الكولكشن</span>
+            <a href="#collections" data-ar="حريمي" data-en="Women">حريمي</a>
+            <a href="#collections" data-ar="رجالي" data-en="Men">رجالي</a>
+            <a href="#collections" data-ar="أطفال" data-en="Kids">أطفال</a>
+            <a href="#look" data-ar="لوك الموسم" data-en="Look of the Season">لوك الموسم</a>
+          </nav>
+          <nav aria-label="Brand">
+            <span class="fh" data-ar="البراند" data-en="Brand">البراند</span>
+            <a href="#story" data-ar="قصتنا" data-en="Our Story">قصتنا</a>
+            <a href="#lookbook" data-ar="لوك بوك" data-en="Lookbook">لوك بوك</a>
+            <a href="https://www.instagram.com/suvista.eg" target="_blank" rel="noopener">Instagram — @suvista.eg</a>
+          </nav>
+        </div>
+        <div class="fine">
+          <span>© SU VISTA — Egypt</span>
+          <span class="display" style="letter-spacing:.22em">DISCOVER YOUR STYLE</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function(){
+        var lang = 'ar';
+        var btn = document.getElementById('langBtn');
+        function apply(l){
+          lang = l;
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+          btn.textContent = l === 'ar' ? 'EN' : 'عربي';
+          var els = document.querySelectorAll('[data-ar]');
+          for (var i = 0; i < els.length; i++){
+            var v = els[i].getAttribute('data-' + l);
+            if (v) els[i].textContent = v;
+          }
+        }
+        btn.addEventListener('click', function(){ apply(lang === 'ar' ? 'en' : 'ar'); });
+      })();
+    </script>
+  </body>
+</html>
