@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WITHLOVE — AI Chatbot Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; background: #171717; color: #F7F5F0; display: flex; flex-direction: column; height: 100dvh; }
+  header { padding: 14px 18px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
+  header .brand { font-weight: 800; letter-spacing: 2px; font-size: 18px; }
+  header .brand span { color: #C8BBA8; font-weight: 400; font-size: 12px; letter-spacing: 1px; display:block; }
+  #langBtn { background: #2a2a2a; color: #F7F5F0; border: 1px solid #C8BBA8; border-radius: 20px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 82%; padding: 11px 14px; border-radius: 16px; font-size: 15px; line-height: 1.5; white-space: pre-line; }
+  .bot { background: #262626; align-self: flex-start; border-bottom-left-radius: 4px; }
+  .user { background: #C8BBA8; color: #171717; align-self: flex-end; border-bottom-right-radius: 4px; }
+  [dir="rtl"] .bot { align-self: flex-end; border-bottom-left-radius: 16px; border-bottom-right-radius: 4px; }
+  [dir="rtl"] .user { align-self: flex-start; border-bottom-right-radius: 16px; border-bottom-left-radius: 4px; }
+  #quick { display: flex; gap: 8px; padding: 8px 16px; flex-wrap: wrap; }
+  .qbtn { background: transparent; color: #C8BBA8; border: 1px solid #C8BBA8; border-radius: 20px; padding: 7px 13px; cursor: pointer; font-size: 13px; }
+  form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid #333; }
+  #inp { flex: 1; background: #262626; border: 1px solid #444; border-radius: 24px; padding: 12px 16px; color: #F7F5F0; font-size: 15px; outline: none; }
+  #send { background: #C8BBA8; color: #171717; border: none; border-radius: 24px; padding: 12px 20px; font-weight: 700; cursor: pointer; }
+  .demo-tag { text-align:center; font-size: 11px; color: #888; padding: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">WITHLOVE<span>The label says enough.</span></div>
+  <button id="langBtn">العربية</button>
+</header>
+<div class="demo-tag">AI Chatbot — Live Demo (demo store data)</div>
+<div id="chat"></div>
+<div id="quick"></div>
+<form id="f"><input id="inp" autocomplete="off" placeholder="Type a message…"><button id="send">Send</button></form>
+<script>
+const STORE = {
+  product: { en: "WITHLOVE Boxy Hoodie", ar: "هودي WITHLOVE البوكسي" },
+  price: 899,
+  colours: { en: ["Brown","Navy","Black","Green","Pink","Royal Blue","Dusty Rose"], ar: ["بني","كحلي","أسود","أخضر","بينك","أزرق ملكي","وردي ترابي"] },
+  sizes: ["M","L","XL","XXL"],
+  shipCairo: 60, shipOther: 80
+};
+let lang = 'en';
+let order = null;
+const chat = document.getElementById('chat'), quick = document.getElementById('quick'), inp = document.getElementById('inp');
+
+const T = {
+  en: {
+    greet: "Hi! Welcome to WITHLOVE 👋 I'm your AI assistant. Ask me about prices, colours, sizes — or tap Order to buy the Boxy Hoodie.",
+    price: () => `The ${STORE.product.en} is ${STORE.price} EGP. Cash on delivery, delivery all over Egypt. Want to order?`,
+    colours: () => `Available colours: ${STORE.colours.en.join(', ')}.`,
+    sizes: () => `Sizes: ${STORE.sizes.join(', ')}. Boxy fit — take your usual size.`,
+    shipping: () => `Shipping: ${STORE.shipCairo} EGP Cairo & Giza, ${STORE.shipOther} EGP other governorates. Delivery 2–4 days.`,
+    returns: "Easy exchange/return within 14 days.",
+    askColour: "Great choice! Which colour?",
+    askSize: "Which size?",
+    askName: "Your name?",
+    askPhone: "Your mobile number (01xxxxxxxxx)?",
+    badPhone: "That number doesn't look right — please enter an Egyptian mobile starting with 01 (11 digits).",
+    askGov: "Which governorate?",
+    summary: (o) => `Order summary:\n• ${STORE.product.en} — ${o.colour}, size ${o.size}\n• ${STORE.price} EGP + ${o.ship} EGP shipping = ${STORE.price + o.ship} EGP\n• Name: ${o.name}\n• Phone: ${o.phone}\n• Governorate: ${o.gov}\n• Payment: Cash on delivery\n\nConfirm the order?`,
+    confirmed: (n) => `✅ Order confirmed! Your order number is ${n}. We'll call to confirm before shipping. Thank you for shopping WITHLOVE 🖤`,
+    cancelled: "No problem — order cancelled. Anything else I can help with?",
+    fallback: "I can help with prices, colours, sizes, shipping, or taking your order. Try asking \"How much is the hoodie?\" — or tap Order below.",
+    human: "I'll pass you to a human from our team — they'll reply here shortly. Meanwhile, feel free to ask me anything else.",
+    quick: ["💰 Price", "🎨 Colours", "📏 Sizes", "🚚 Shipping", "🛒 Order now"],
+    confirmBtns: ["✅ Confirm", "❌ Cancel"]
+  },
+  ar: {
+    greet: "أهلاً بيك في WITHLOVE 👋 أنا المساعد الذكي. اسألني عن السعر والألوان والمقاسات — أو دوس اطلب دلوقتي لشراء الهودي البوكسي.",
+    price: () => `${STORE.product.ar} سعره ${STORE.price} جنيه. الدفع عند الاستلام، والتوصيل لكل مصر. تحب تطلب؟`,
+    colours: () => `الألوان المتاحة: ${STORE.colours.ar.join('، ')}.`,
+    sizes: () => `المقاسات: ${STORE.sizes.join('، ')}. القصّة بوكسي — خد مقاسك العادي.`,
+    shipping: () => `الشحن: ${STORE.shipCairo} جنيه القاهرة والجيزة، ${STORE.shipOther} جنيه باقي المحافظات. التوصيل 2–4 أيام.`,
+    returns: "استبدال واسترجاع سهل خلال 14 يوم.",
+    askColour: "اختيار حلو! أي لون؟",
+    askSize: "أي مقاس؟",
+    askName: "اسمك إيه؟",
+    askPhone: "رقم موبايلك (01xxxxxxxxx)؟",
+    badPhone: "الرقم ده شكله مش مظبوط — اكتب رقم موبايل مصري بيبدأ بـ 01 (11 رقم).",
+    askGov: "محافظة إيه؟",
+    summary: (o) => `ملخص الأوردر:\n• ${STORE.product.ar} — ${o.colour}، مقاس ${o.size}\n• ${STORE.price} جنيه + ${o.ship} جنيه شحن = ${STORE.price + o.ship} جنيه\n• الاسم: ${o.name}\n• الموبايل: ${o.phone}\n• المحافظة: ${o.gov}\n• الدفع: عند الاستلام\n\nأكد الأوردر؟`,
+    confirmed: (n) => `✅ تم تأكيد الأوردر! رقم الأوردر ${n}. هنتصل بيك للتأكيد قبل الشحن. شكرًا لتسوقك مع WITHLOVE 🖤`,
+    cancelled: "تمام، الأوردر اتلغى. تحب أساعدك في حاجة تانية؟",
+    fallback: "أقدر أساعدك في الأسعار والألوان والمقاسات والشحن أو أخد أوردرك. جرّب تسأل \"بكام الهودي؟\" — أو دوس اطلب دلوقتي.",
+    human: "هحوّلك لحد من الفريق يرد عليك هنا قريب. في الوقت ده اسألني أي حاجة تانية.",
+    quick: ["💰 السعر", "🎨 الألوان", "📏 المقاسات", "🚚 الشحن", "🛒 اطلب دلوقتي"],
+    confirmBtns: ["✅ تأكيد", "❌ إلغاء"]
+  }
+};
+
+function addMsg(text, who) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who; d.textContent = text;
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+}
+function setQuick(items) {
+  quick.innerHTML = '';
+  (items || []).forEach(t => {
+    const b = document.createElement('button'); b.className = 'qbtn'; b.textContent = t;
+    b.onclick = () => handle(t.replace(/^[^\w\u0600-\u06FF]+/, '').trim());
+    quick.appendChild(b);
+  });
+}
+function botSay(text, quickItems) {
+  setTimeout(() => { addMsg(text, 'bot'); setQuick(quickItems || T[lang].quick); }, 350);
+}
+function detectLang(s) { return /[\u0600-\u06FF]/.test(s) ? 'ar' : 'en'; }
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l === 'ar' ? 'ar' : 'en';
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = l === 'ar' ? 'English' : 'العربية';
+  inp.placeholder = l === 'ar' ? 'اكتب رسالتك…' : 'Type a message…';
+  document.getElementById('send').textContent = l === 'ar' ? 'إرسال' : 'Send';
+}
+document.getElementById('langBtn').onclick = () => { setLang(lang === 'en' ? 'ar' : 'en'); botSay(T[lang].greet); };
+
+function handle(raw) {
+  const text = raw.trim(); if (!text) return;
+  addMsg(text, 'user');
+  const l = detectLang(text);
+  if (l !== lang && !order) setLang(l);
+  const t = T[lang];
+  const s = text.toLowerCase();
+
+  if (order) {
+    if (order.step === 'colour') {
+      const i = STORE.colours[lang].findIndex(c => s.includes(c.toLowerCase())) >= 0
+        ? STORE.colours[lang].findIndex(c => s.includes(c.toLowerCase()))
+        : STORE.colours.en.findIndex(c => s.includes(c.toLowerCase()));
+      const idx = i >= 0 ? i : STORE.colours.ar.findIndex(c => text.includes(c));
+      if (idx >= 0) { order.colour = STORE.colours[lang][idx]; order.step = 'size'; botSay(t.askSize, STORE.sizes); }
+      else botSay(t.askColour, STORE.colours[lang]);
+      return;
+    }
+    if (order.step === 'size') {
+      const m = text.toUpperCase().match(/XXL|XL|M|L/);
+      if (m) { order.size = m[0]; order.step = 'name'; botSay(t.askName, []); }
+      else botSay(t.askSize, STORE.sizes);
+      return;
+    }
+    if (order.step === 'name') { order.name = text; order.step = 'phone'; botSay(t.askPhone, []); return; }
+    if (order.step === 'phone') {
+      const p = text.replace(/[\s-]/g, '');
+      if (/^01\d{9}$/.test(p)) { order.phone = p; order.step = 'gov'; botSay(t.askGov, lang === 'ar' ? ['القاهرة','الجيزة','الإسكندرية','بورسعيد'] : ['Cairo','Giza','Alexandria','Port Said']); }
+      else botSay(t.badPhone, []);
+      return;
+    }
+    if (order.step === 'gov') {
+      order.gov = text;
+      order.ship = /cairo|giza|القاهرة|الجيزة/i.test(text) ? STORE.shipCairo : STORE.shipOther;
+      order.step = 'confirm'; botSay(t.summary(order), t.confirmBtns);
+      return;
+    }
+    if (order.step === 'confirm') {
+      if (/confirm|yes|تأكيد|أيوه|ايوه|تمام/i.test(text)) {
+        const n = 'WL-DEMO-' + Math.floor(1000 + Math.random() * 9000);
+        order = null; botSay(t.confirmed(n));
+      } else { order = null; botSay(t.cancelled); }
+      return;
+    }
+  }
+
+  if (/order|buy|اطلب|أطلب|عايز|عاوز|اشتري/i.test(s)) { order = { step: 'colour' }; botSay(t.askColour, STORE.colours[lang]); return; }
+  if (/price|how much|بكام|السعر|سعر/i.test(s)) { botSay(t.price()); return; }
+  if (/colour|color|ألوان|الوان|لون/i.test(s)) { botSay(t.colours()); return; }
+  if (/size|مقاس|مقاسات/i.test(s)) { botSay(t.sizes()); return; }
+  if (/ship|deliver|شحن|توصيل/i.test(s)) { botSay(t.shipping()); return; }
+  if (/return|exchange|استرجاع|استبدال/i.test(s)) { botSay(t.returns); return; }
+  if (/human|agent|بشري|موظف|حد يكلمني/i.test(s)) { botSay(t.human); return; }
+  if (/hi|hello|hey|سلام|أهلاً|اهلا|مرحب/i.test(s)) { botSay(t.greet); return; }
+  botSay(t.fallback);
+}
+
+document.getElementById('f').onsubmit = (e) => { e.preventDefault(); const v = inp.value; inp.value = ''; handle(v); };
+setLang('en');
+botSay(T.en.greet);
+</script>
+</body>
+</html>
